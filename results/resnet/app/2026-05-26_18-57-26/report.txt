@@ -1,0 +1,87 @@
+Class names: ['Abudefduf_saxatilis', 'Abudefduf_vaigiensis', 'Acanthurus_coeruleus', 'Acanthurus_lineatus', 'Acanthurus_triostegus', 'Achoerodus_viridis', 'Aluterus_scriptus', 'Ameiurus_melas', 'Amphiprion_clarkii', 'Ictalurus_punctatus']
+Number of classes: 10
+
+===== MODEL SUMMARY =====
+Model: "functional_1"
+┌─────────────────────┬───────────────────┬────────────┬───────────────────┐
+│ Layer (type)        │ Output Shape      │    Param # │ Connected to      │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ input_layer_2       │ (None, 224, 224,  │          0 │ -                 │
+│ (InputLayer)        │ 3)                │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ get_item (GetItem)  │ (None, 224, 224)  │          0 │ input_layer_2[0]… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ get_item_1          │ (None, 224, 224)  │          0 │ input_layer_2[0]… │
+│ (GetItem)           │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ get_item_2          │ (None, 224, 224)  │          0 │ input_layer_2[0]… │
+│ (GetItem)           │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ stack (Stack)       │ (None, 224, 224,  │          0 │ get_item[0][0],   │
+│                     │ 3)                │            │ get_item_1[0][0], │
+│                     │                   │            │ get_item_2[0][0]  │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ add (Add)           │ (None, 224, 224,  │          0 │ stack[0][0]       │
+│                     │ 3)                │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ resnet50            │ (None, 7, 7,      │ 23,587,712 │ add[0][0]         │
+│ (Functional)        │ 2048)             │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ global_average_poo… │ (None, 2048)      │          0 │ resnet50[0][0]    │
+│ (GlobalAveragePool… │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense (Dense)       │ (None, 256)       │    524,544 │ global_average_p… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout (Dropout)   │ (None, 256)       │          0 │ dense[0][0]       │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense_1 (Dense)     │ (None, 10)        │      2,570 │ dropout[0][0]     │
+└─────────────────────┴───────────────────┴────────────┴───────────────────┘
+ Total params: 64,074,912 (244.43 MB)
+ Trainable params: 19,980,042 (76.22 MB)
+ Non-trainable params: 4,134,784 (15.77 MB)
+ Optimizer params: 39,960,086 (152.44 MB)
+
+
+===== KẾT QUẢ EVALUATE =====
+Test loss     : 0.4543
+Test accuracy : 87.00%
+Epoch có val_loss nhỏ nhất: 13
+
+===== KẾT QUẢ ĐÁNH GIÁ (MACRO) =====
+Accuracy        : 87.00%
+Precision_macro : 87.40%
+Recall_macro    : 87.00%
+F1_macro        : 86.93%
+
+===== BÁO CÁO CHI TIẾT TỪNG LỚP =====
+                       precision    recall  f1-score   support
+
+  Abudefduf_saxatilis     0.7105    0.6750    0.6923        40
+ Abudefduf_vaigiensis     0.7619    0.8000    0.7805        40
+ Acanthurus_coeruleus     0.9697    0.8000    0.8767        40
+  Acanthurus_lineatus     0.9706    0.8250    0.8919        40
+Acanthurus_triostegus     0.8372    0.9000    0.8675        40
+   Achoerodus_viridis     0.9286    0.9750    0.9512        40
+    Aluterus_scriptus     0.9268    0.9500    0.9383        40
+       Ameiurus_melas     0.8919    0.8250    0.8571        40
+   Amphiprion_clarkii     0.9268    0.9500    0.9383        40
+  Ictalurus_punctatus     0.8163    1.0000    0.8989        40
+
+             accuracy                         0.8700       400
+            macro avg     0.8740    0.8700    0.8693       400
+         weighted avg     0.8740    0.8700    0.8693       400
+
+
+===== CHI PHÍ TÍNH TOÁN =====
+Tổng số tham số                 : 24,114,826
+Số tham số (triệu)             : 24.1148 M
+Thời gian huấn luyện           : 5870.6954 giây
+Thời gian evaluate             : 39.0596 giây
+Thời gian suy luận test set    : 43.5218 giây
+Tổng thời gian (train+infer)   : 5914.2172 giây
+Thời gian suy luận / mẫu       : 0.108804 giây/mẫu
+
+===== BẢNG KẾT QUẢ =====
+Mô hình             Accuracy (%)   Precision (%)     Recall (%)     F1_macro (%)   Params (M)     Time (s)    
+--------------------------------------------------------------------------------------------------------------
+resnet              87.00          87.40             87.00          86.93          24.1148        5914.22     

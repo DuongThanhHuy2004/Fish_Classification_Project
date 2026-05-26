@@ -1,0 +1,75 @@
+Class names: ['Abudefduf_saxatilis', 'Abudefduf_vaigiensis', 'Acanthurus_coeruleus', 'Acanthurus_lineatus', 'Acanthurus_triostegus', 'Achoerodus_viridis', 'Aluterus_scriptus', 'Ameiurus_melas', 'Amphiprion_clarkii', 'Ictalurus_punctatus']
+Number of classes: 10
+
+===== MODEL SUMMARY =====
+Model: "functional_1"
+┌─────────────────────────────────┬────────────────────────┬───────────────┐
+│ Layer (type)                    │ Output Shape           │       Param # │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ input_layer_2 (InputLayer)      │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ true_divide (TrueDivide)        │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ subtract (Subtract)             │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ mobilenetv2_1.00_224            │ (None, 7, 7, 1280)     │     2,257,984 │
+│ (Functional)                    │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d        │ (None, 1280)           │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 128)            │       163,968 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 10)             │         1,290 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 6,476,640 (24.71 MB)
+ Trainable params: 2,026,698 (7.73 MB)
+ Non-trainable params: 396,544 (1.51 MB)
+ Optimizer params: 4,053,398 (15.46 MB)
+
+
+===== KẾT QUẢ EVALUATE =====
+Test loss     : 0.6658
+Test accuracy : 80.00%
+Epoch có val_loss nhỏ nhất: 15
+
+===== KẾT QUẢ ĐÁNH GIÁ (MACRO) =====
+Accuracy        : 80.00%
+Precision_macro : 81.91%
+Recall_macro    : 80.00%
+F1_macro        : 79.35%
+
+===== BÁO CÁO CHI TIẾT TỪNG LỚP =====
+                       precision    recall  f1-score   support
+
+  Abudefduf_saxatilis     0.7083    0.4250    0.5312        40
+ Abudefduf_vaigiensis     0.7308    0.4750    0.5758        40
+ Acanthurus_coeruleus     0.5455    0.9000    0.6792        40
+  Acanthurus_lineatus     0.8182    0.9000    0.8571        40
+Acanthurus_triostegus     0.9706    0.8250    0.8919        40
+   Achoerodus_viridis     0.7755    0.9500    0.8539        40
+    Aluterus_scriptus     0.9091    1.0000    0.9524        40
+       Ameiurus_melas     1.0000    0.6750    0.8060        40
+   Amphiprion_clarkii     0.9500    0.9500    0.9500        40
+  Ictalurus_punctatus     0.7826    0.9000    0.8372        40
+
+             accuracy                         0.8000       400
+            macro avg     0.8191    0.8000    0.7935       400
+         weighted avg     0.8191    0.8000    0.7935       400
+
+
+===== CHI PHÍ TÍNH TOÁN =====
+Tổng số tham số                 : 2,423,242
+Số tham số (triệu)             : 2.4232 M
+Thời gian huấn luyện           : 1531.0933 giây
+Thời gian evaluate             : 14.4674 giây
+Thời gian suy luận test set    : 17.1625 giây
+Tổng thời gian (train+infer)   : 1548.2558 giây
+Thời gian suy luận / mẫu       : 0.042906 giây/mẫu
+
+===== BẢNG KẾT QUẢ =====
+Mô hình             Accuracy (%)   Precision (%)     Recall (%)     F1_macro (%)   Params (M)     Time (s)    
+--------------------------------------------------------------------------------------------------------------
+mobilenetv2         80.00          81.91             80.00          79.35          2.4232         1548.26     
